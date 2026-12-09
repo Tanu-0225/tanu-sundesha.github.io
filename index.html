@@ -35,6 +35,11 @@
       --accent-emerald-soft: rgba(5, 150, 105, 0.10);
       --accent-emerald-border: rgba(5, 150, 105, 0.28);
 
+      --accent-warm: #D97706;
+      --accent-warm-soft: rgba(217, 119, 6, 0.10);
+      --accent-warm-border: rgba(217, 119, 6, 0.28);
+      --art-mat-bg: #F3F0EA;
+
       --border-hairline: rgba(15, 23, 42, 0.085);
       --border-strong: rgba(15, 23, 42, 0.16);
       --dot-matrix: rgba(15, 23, 42, 0.068);
@@ -74,6 +79,11 @@
       --accent-emerald: #34D399;
       --accent-emerald-soft: rgba(52, 211, 153, 0.13);
       --accent-emerald-border: rgba(52, 211, 153, 0.30);
+
+      --accent-warm: #FBBF24;
+      --accent-warm-soft: rgba(251, 191, 36, 0.13);
+      --accent-warm-border: rgba(251, 191, 36, 0.30);
+      --art-mat-bg: #0D1526;
 
       --border-hairline: rgba(148, 163, 184, 0.13);
       --border-strong: rgba(148, 163, 184, 0.24);
@@ -385,6 +395,11 @@
       margin-bottom: 6px;
     }
     .section-kicker.emerald { color: var(--accent-emerald); }
+    .section-kicker.warm { color: var(--accent-warm); }
+    .via-dot.warm {
+      border-color: var(--accent-warm);
+      box-shadow: 0 0 0 3px var(--accent-warm-soft);
+    }
 
     .section-title {
       font-family: var(--font-display);
@@ -455,13 +470,60 @@
       100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
     }
 
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .hero-portrait-btn {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--accent-cyan-border);
+      box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.35), 0 0 0 4px var(--accent-cyan-soft);
+      background: linear-gradient(135deg, var(--accent-cyan-soft), var(--accent-emerald-soft));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: zoom-in;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .hero-portrait-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      border-color: var(--accent-cyan);
+    }
+    .hero-portrait-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    @media (min-width: 768px) {
+      .hero-portrait-btn {
+        width: 98px;
+        height: 98px;
+      }
+    }
+
     .hero-name {
       font-family: var(--font-display);
-      font-size: clamp(2.45rem, 5vw, 3.65rem);
+      font-size: clamp(2.2rem, 4.6vw, 3.35rem);
       font-weight: 700;
       letter-spacing: -0.035em;
-      line-height: 1.06;
-      margin-bottom: 12px;
+      line-height: 1.05;
+      margin-bottom: 0;
+    }
+
+    .hero-origin-note {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
     }
 
     .hero-subtitle {
@@ -528,63 +590,24 @@
     .hero-canvas-stage:active { cursor: grabbing; }
     #hero3DCanvas { width: 100%; height: 100%; }
 
-    .hero-avatar-dock {
+    .hero-stage-badge {
       position: absolute;
       top: 14px;
       left: 14px;
       z-index: 3;
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 11px;
-      padding: 6px 14px 6px 6px;
+      gap: 8px;
+      padding: 6px 13px;
       border-radius: var(--radius-pill);
       background: var(--bg-nav);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border-hairline);
-      box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.18);
-    }
-
-    .avatar-ring {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--accent-cyan);
-      box-shadow: 0 0 0 3px var(--accent-cyan-soft);
-      background: linear-gradient(135deg, var(--accent-cyan-soft), var(--accent-emerald-soft));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .avatar-ring img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .avatar-monogram {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.12rem;
-      color: var(--accent-cyan);
-      letter-spacing: -0.02em;
-    }
-
-    .avatar-meta {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-    .avatar-meta strong {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-    .avatar-meta span {
       font-family: var(--font-mono);
-      font-size: 0.69rem;
-      color: var(--ink-muted);
+      font-size: 0.71rem;
+      color: var(--ink-secondary);
+      pointer-events: none;
     }
 
     .canvas-controls-bar {
@@ -805,20 +828,23 @@
     .media-stage-viewport img.stage-photo {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 8px;
+      background: var(--bg-surface);
       cursor: zoom-in;
       transition: transform 0.35s ease;
     }
     .media-stage-viewport img.stage-photo:hover {
-      transform: scale(1.025);
+      transform: scale(1.02);
     }
 
     .media-stage-viewport video.stage-video,
     .media-stage-viewport iframe.stage-iframe {
       width: 100%;
       height: 100%;
+      object-fit: contain;
       border: 0;
-      background: #000;
+      background: #06090F;
     }
 
     .media-caption-bar {
@@ -1189,6 +1215,125 @@
     .skill-group-title.emerald { color: var(--accent-emerald); }
 
     /* ==========================================================================
+       10B. BEYOND ENGINEERING — PAINTING, DOODLING & SKETCHBOOK GALLERY
+       ========================================================================== */
+    .creative-intro {
+      font-size: 0.96rem;
+      color: var(--ink-secondary);
+      max-width: 68ch;
+      margin-bottom: 24px;
+    }
+
+    .art-gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    @media (min-width: 640px) {
+      .art-gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 980px) {
+      .art-gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .art-card {
+      padding: 16px;
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .art-mat {
+      position: relative;
+      height: 300px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--art-mat-bg);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .art-mat img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      transition: transform 0.32s ease;
+      filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.14));
+    }
+    .art-card:hover .art-mat img {
+      transform: scale(1.03);
+    }
+
+    .art-zoom-chip {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-nav);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--ink-secondary);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .art-card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 4px 4px;
+    }
+
+    .art-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .art-medium-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-warm);
+    }
+
+    .art-title {
+      font-family: var(--font-display);
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .art-caption {
+      font-size: 0.85rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .meta-pill.warm {
+      background: var(--accent-warm-soft);
+      border-color: var(--accent-warm-border);
+      color: var(--accent-warm);
+    }
+
+    /* ==========================================================================
        11. FOOTER & FULL-SCREEN PHOTO/GIF LIGHTBOX
        ========================================================================== */
     .site-footer {
@@ -1275,6 +1420,7 @@
         <a href="#projects">Projects</a>
         <a href="#publication">Publication</a>
         <a href="#skills">Skills</a>
+        <a href="#creative">Sketchbook</a>
       </nav>
 
       <div class="nav-actions">
@@ -1297,6 +1443,7 @@
     <a href="#projects">Projects</a>
     <a href="#publication">Publication</a>
     <a href="#skills">Skills</a>
+    <a href="#creative">Sketchbook</a>
   </div>
 
   <main id="top" class="container">
@@ -1320,7 +1467,16 @@
             <span>Eindhoven, Netherlands · 3D Vision &amp; Embedded Systems</span>
           </div>
 
-          <h1 class="hero-name">Tanu Sundesha</h1>
+          <div class="hero-identity">
+            <div class="hero-portrait-btn" id="heroPortraitBtn" role="button" tabindex="0" aria-label="View portrait photo" data-lightbox-src="assets/profile_photo.jpg" data-lightbox-caption="Tanu Sundesha — Eindhoven, Netherlands">
+              <img id="heroAvatarImg" src="assets/profile_photo.jpg" alt="Tanu Sundesha" />
+              <span id="heroAvatarFallback" class="avatar-monogram" style="display: none; font-family: var(--font-display); font-weight: 700; font-size: 1.5rem; color: var(--accent-cyan);">TS</span>
+            </div>
+            <div>
+              <h1 class="hero-name">Tanu Sundesha</h1>
+              <span class="hero-origin-note">Jaipur → Delhi → Eindhoven · Engineer &amp; Sketchbook Artist</span>
+            </div>
+          </div>
 
           <p class="hero-subtitle">
             M.Sc. Embedded Systems @ TU Eindhoven ·
@@ -1329,7 +1485,7 @@
           </p>
 
           <p class="hero-bio">
-            MSc Embedded Systems student at TU Eindhoven working on 3D computer vision—estimating metric depth, 3D point maps, and camera field of view from a single image—alongside video action recognition, real-time tracking, and two years of production embedded firmware engineering.
+            I'm an M.Sc. Embedded Systems student at TU Eindhoven who enjoys blending electronics, software, and real-world problem-solving. With a mechatronics background, EV firmware, robotics, and 3D computer vision experience, and a love for painting, sketching, and reading, I bring both technical focus and creativity to every build.
           </p>
 
           <div class="hero-contact-strip">
@@ -1367,15 +1523,9 @@
         <!-- Right Interactive 3D Point-Map & Camera Frustum Pod -->
         <div class="hero-visual-pod" style="position: relative; z-index: 1;">
           <div class="hero-canvas-stage" id="heroCanvasStage" aria-label="Interactive 3D Point-Map and Camera Frustum">
-            <div class="hero-avatar-dock">
-              <div class="avatar-ring">
-                <img id="heroAvatarImg" src="" alt="Tanu Sundesha" />
-                <span id="heroAvatarFallback" class="avatar-monogram" style="display: none;">TS</span>
-              </div>
-              <div class="avatar-meta">
-                <strong>Tanu Sundesha</strong>
-                <span>TU/e · 3D Vision &amp; Firmware</span>
-              </div>
+            <div class="hero-stage-badge">
+              <span class="via-dot" aria-hidden="true"></span>
+              <span>3D Point-Map &amp; Camera Frustum</span>
             </div>
 
             <canvas id="hero3DCanvas"></canvas>
@@ -1449,13 +1599,7 @@
             <div class="benchmark-bars" id="benchmarkBars"></div>
           </div>
 
-          <div class="project-actions">
-            <a id="researchReportBtn" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn primary">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.73 0l6.56 11.5h6.85L16.29 3.5H9.44zm5.85 12.5H2.15l-1 1.75L4.58 21h14.84l3.43-5H15.29z"/></svg>
-              <span>Google Drive Report (PDF)</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <div class="project-actions" id="researchActions"></div>
         </div>
 
         <!-- Right: Side-by-Side 16:10 Media Stage -->
@@ -1496,15 +1640,16 @@
             <span class="meta-pill cyan">08/2026 – 11/2026</span>
           </div>
           <ul class="exp-list">
-            <li>Adapted a lightweight PMT Transformer decoder on frozen DINOv2 for monocular metric 3D point maps, depth, and camera field of view.</li>
-            <li>Outperformed MoGe-2 on Hypersim with <strong>+39% FPS</strong> (69.2 vs. 49.9), <strong>10% lower point error</strong>, and <strong>2.92° vs. 6.02° FoV MAE</strong>.</li>
-            <li>Engineered convolution-free ScaleBlocks to eliminate dynamic-grid cuDNN overhead on the Snellius 4× H100 HPC cluster.</li>
+            <li>Adapted a Plain Mask Transformer (PMT) decoder on frozen DINOv2 to recover per-pixel metric depth, 3D point maps, and camera field of view from a single RGB image.</li>
+            <li>Outperformed the MoGe-2 baseline on Hypersim with <strong>+39% FPS</strong> (69.2 vs. 49.9 FPS), <strong>10% lower 3D point error</strong>, and less than half the FoV MAE (<strong>2.92° vs. 6.02°</strong>).</li>
+            <li>Evaluated accuracy–speed trade-offs across model size, decoder depth, and output resolution, and engineered convolution-free ScaleBlocks on the Snellius 4× H100 HPC cluster.</li>
           </ul>
           <div class="tech-pills">
             <span class="tech-pill">PyTorch</span>
             <span class="tech-pill">Python</span>
             <span class="tech-pill">DINOv2</span>
             <span class="tech-pill">SLURM / HPC</span>
+            <span class="tech-pill">Linux</span>
           </div>
         </article>
 
@@ -1569,11 +1714,12 @@
             <span class="meta-pill">12/2022 – 06/2023</span>
           </div>
           <ul class="exp-list">
-            <li>Traced and resolved Energy Meter firmware faults and validated Battery Management System (BMS) hardware firmware.</li>
-            <li>Managed end-to-end 3D-printed hardware enclosure prototyping from concept to delivery.</li>
+            <li>Traced and resolved Energy Meter firmware faults to improve performance and reliability, and troubleshot Battery Management System (BMS) hardware.</li>
+            <li>Managed end-to-end R&amp;D for 3D-printed hardware enclosures from concept to delivery.</li>
           </ul>
           <div class="tech-pills">
             <span class="tech-pill">Embedded C</span>
+            <span class="tech-pill">Debugging Tools</span>
             <span class="tech-pill">C</span>
             <span class="tech-pill">Python</span>
           </div>
@@ -1651,7 +1797,7 @@
           </h3>
 
           <p class="project-desc">
-            Fine-tuned MobileNetV2 for resource-constrained edge hardware, achieving <strong>97% accuracy</strong> with advanced data preprocessing and augmentation robust to camera angles and lighting variations.
+            Fine-tuned MobileNetV2 for resource-constrained embedded platforms to classify four patient distress actions (chest pain, cough, headache, stomachache), achieving <strong>97% accuracy</strong> on test frames with two-stage fine-tuning and augmentation robust to camera angles and lighting variations.
           </p>
 
           <div class="tech-pills">
@@ -1659,17 +1805,13 @@
             <span class="tech-pill">Action Recognition</span>
             <span class="tech-pill">Data Augmentation</span>
             <span class="tech-pill">Edge AI</span>
+            <span class="tech-pill">ARIIA 2024</span>
           </div>
 
-          <div class="project-actions">
+          <div class="project-actions" id="pubActions">
             <a href="https://ieeexplore.ieee.org/document/11051456" target="_blank" rel="noopener noreferrer" class="pill-btn primary">
               <span>IEEE Xplore</span>
               <span aria-hidden="true">↗</span>
-            </a>
-
-            <a id="pubReportBtn" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.73 0l6.56 11.5h6.85L16.29 3.5H9.44zm5.85 12.5H2.15l-1 1.75L4.58 21h14.84l3.43-5H15.29z"/></svg>
-              <span>Google Drive Report (PDF) ↗</span>
             </a>
           </div>
         </div>
@@ -1712,7 +1854,7 @@
               </div>
               <span style="font-size: 0.92rem; color: var(--ink-secondary);">Manipal University Jaipur, India</span>
               <span class="font-mono" style="font-size: 0.78rem; color: var(--accent-emerald); margin-top: 4px;">
-                CGPA: 8.66 / 10 · Branch Topper Scholarship (2021)
+                CGPA: 8.66 / 10 · Branch Topper Scholarship Recipient (2021)
               </span>
             </div>
           </div>
@@ -1722,22 +1864,15 @@
             <div class="leadership-list">
               <div class="leadership-item">
                 <div>
-                  <strong>Sports Secretary</strong>
-                  <span class="org">Student Council (Faculty of Engineering), MUJ</span>
-                </div>
-                <span class="font-mono" style="font-size: 0.74rem; color: var(--ink-muted);">03/2021 – 09/2022</span>
-              </div>
-              <div class="leadership-item">
-                <div>
-                  <strong>Student Placement Coordinator</strong>
-                  <span class="org">Department of Mechatronics, MUJ</span>
+                  <strong>Campus Ambassador</strong>
+                  <span class="org">Tata Technologies</span>
                 </div>
                 <span class="font-mono" style="font-size: 0.74rem; color: var(--ink-muted);">08/2022 – 07/2023</span>
               </div>
               <div class="leadership-item">
                 <div>
-                  <strong>Campus Ambassador</strong>
-                  <span class="org">Tata Technologies</span>
+                  <strong>Student Placement Co-ordinator</strong>
+                  <span class="org">Department of Mechatronics, MUJ</span>
                 </div>
                 <span class="font-mono" style="font-size: 0.74rem; color: var(--ink-muted);">08/2022 – 07/2023</span>
               </div>
@@ -1748,6 +1883,13 @@
                 </div>
                 <span class="font-mono" style="font-size: 0.74rem; color: var(--ink-muted);">03/2021 – 07/2023</span>
               </div>
+              <div class="leadership-item">
+                <div>
+                  <strong>Sports Secretary</strong>
+                  <span class="org">Student Council (Faculty of Engineering), MUJ</span>
+                </div>
+                <span class="font-mono" style="font-size: 0.74rem; color: var(--ink-muted);">03/2021 – 09/2022</span>
+              </div>
             </div>
           </div>
         </div>
@@ -1755,55 +1897,60 @@
         <!-- Right Column: Technical Skills -->
         <div class="sculpted-surface info-card">
           <div class="skill-group">
-            <div class="skill-group-title">3D Vision &amp; Video</div>
+            <div class="skill-group-title">Computer Vision &amp; Machine Learning</div>
             <div class="tech-pills">
-              <span class="tech-pill">3D Scene Geometry</span>
-              <span class="tech-pill">Monocular Metric Depth</span>
-              <span class="tech-pill">3D Point-Map Estimation</span>
-              <span class="tech-pill">Camera Intrinsics &amp; FoV</span>
-              <span class="tech-pill">Human Action Recognition</span>
+              <span class="tech-pill">OpenCV</span>
+              <span class="tech-pill">PyTorch</span>
+              <span class="tech-pill">Depth &amp; 3D Point-Map Estimation</span>
               <span class="tech-pill">Object Detection &amp; Tracking</span>
               <span class="tech-pill">Image Processing</span>
-              <span class="tech-pill">OpenCV</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <div class="skill-group-title">Deep Learning</div>
-            <div class="tech-pills">
-              <span class="tech-pill">PyTorch</span>
-              <span class="tech-pill">Vision Foundation Models (DINOv2)</span>
-              <span class="tech-pill">Vision Transformers</span>
-              <span class="tech-pill">CNNs</span>
+              <span class="tech-pill">Deep Learning (CNNs, Transformers)</span>
+              <span class="tech-pill">DINOv2</span>
+              <span class="tech-pill">Camera Intrinsics &amp; FoV</span>
               <span class="tech-pill">Data Augmentation</span>
-              <span class="tech-pill">KNN</span>
+              <span class="tech-pill">KNN &amp; SVM</span>
             </div>
           </div>
 
           <div class="skill-group">
-            <div class="skill-group-title emerald">Programming &amp; Tools</div>
+            <div class="skill-group-title">Robotics</div>
+            <div class="tech-pills">
+              <span class="tech-pill">ROS</span>
+              <span class="tech-pill">Ardupilot</span>
+              <span class="tech-pill">Pixhawk</span>
+              <span class="tech-pill">MAVLink</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title emerald">Programming &amp; Software Tools</div>
             <div class="tech-pills">
               <span class="tech-pill">Python</span>
               <span class="tech-pill">C++</span>
               <span class="tech-pill">Embedded C</span>
-              <span class="tech-pill">MATLAB &amp; Simulink</span>
-              <span class="tech-pill">Git &amp; Linux</span>
+              <span class="tech-pill">MATLAB</span>
+              <span class="tech-pill">Simulink</span>
+              <span class="tech-pill">Git</span>
+              <span class="tech-pill">Linux</span>
               <span class="tech-pill">SLURM / HPC</span>
-              <span class="tech-pill">FlashAttention &amp; BF16</span>
+              <span class="tech-pill">Debugging Tools</span>
             </div>
           </div>
 
           <div class="skill-group">
-            <div class="skill-group-title emerald">Robotics, Hardware &amp; Protocols</div>
+            <div class="skill-group-title emerald">Hardware, Microcontrollers &amp; Protocols</div>
             <div class="tech-pills">
-              <span class="tech-pill">ROS</span>
-              <span class="tech-pill">Ardupilot &amp; Pixhawk</span>
-              <span class="tech-pill">MAVLink</span>
-              <span class="tech-pill">STM32 / ESP32 / MSPM0</span>
-              <span class="tech-pill">Raspberry Pi &amp; Arduino</span>
+              <span class="tech-pill">Arduino</span>
+              <span class="tech-pill">Raspberry Pi</span>
+              <span class="tech-pill">STM32</span>
+              <span class="tech-pill">ESP32</span>
+              <span class="tech-pill">MSPM0</span>
               <span class="tech-pill">Register-Level Programming</span>
-              <span class="tech-pill">CAN &amp; J1939</span>
-              <span class="tech-pill">I2C / SPI / UART</span>
+              <span class="tech-pill">I2C</span>
+              <span class="tech-pill">SPI</span>
+              <span class="tech-pill">UART</span>
+              <span class="tech-pill">CAN</span>
+              <span class="tech-pill">J1939</span>
             </div>
           </div>
 
@@ -1816,6 +1963,40 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 6: BEYOND ENGINEERING — PAINTING, DOODLING & SKETCHING
+         ========================================================================== -->
+    <section id="creative" class="section-block">
+      <div class="section-header">
+        <div>
+          <div class="section-kicker warm">
+            <span class="via-dot warm" aria-hidden="true"></span>
+            <span>06 / Beyond Engineering</span>
+          </div>
+          <h2 class="section-title">Painting, Doodling &amp; Sketching</h2>
+        </div>
+
+        <div class="filter-pills" id="artFilterBar" role="tablist" aria-label="Filter artworks">
+          <button type="button" class="filter-pill active" data-art-filter="all">All (6)</button>
+          <button type="button" class="filter-pill" data-art-filter="painting">Paintings</button>
+          <button type="button" class="filter-pill" data-art-filter="sketch">Sketches &amp; Doodles</button>
+        </div>
+      </div>
+
+      <p class="creative-intro">
+        Before equations and point clouds, a lot of my thinking starts on paper. Outside research and firmware, I love painting, doodling, sketching, and reading—click any piece below to inspect the full-resolution details.
+      </p>
+
+      <div class="tech-pills" style="margin-bottom: 24px;">
+        <span class="tech-pill">Watercolor &amp; Gouache</span>
+        <span class="tech-pill">Fineliner &amp; Mandala Sketching</span>
+        <span class="tech-pill">Spontaneous Doodling</span>
+        <span class="tech-pill">Reading</span>
+      </div>
+
+      <div id="artGalleryGrid" class="art-gallery-grid"></div>
     </section>
   </main>
 
@@ -1830,6 +2011,8 @@
       </div>
       <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
         <a href="mailto:tanusundesha11@gmail.com">Email</a>
+        <span>·</span>
+        <a href="https://github.com/Tanu-0225" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span>·</span>
         <a href="https://www.linkedin.com/in/tanu-sundesha-48a358191/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <span>·</span>
@@ -1871,55 +2054,52 @@
        ========================================================================= */
     const PORTFOLIO_CONFIG = {
       // 1. PROFILE PHOTO, GITHUB & CV LINK
-      profilePhoto: "assets/Professional_photo.jpg", // Auto-falls back to "TS" monogram ring if not uploaded yet
-      githubUrl: "https://github.com/YOUR_GITHUB_USERNAME",
-      cvDriveUrl: "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing",
+      profilePhoto: "assets/profile_photo.jpg", // Auto-falls back to "TS" monogram if unavailable
+      githubUrl: "https://github.com/Tanu-0225",
+      cvDriveUrl: "",
 
-      // 2. GOOGLE DRIVE PDF REPORT LINKS (Make sure each file is set to "Anyone with the link")
-      reports: {
-        research_pmt:  "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing", // TU/e PMT 3D Geometry Paper
-        proj_stips:    "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing", // Human Action Recognition (STIPs & KNN)
-        proj_flipkart: "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing", // Flipkart Grid 3.0 Autonomous Robot Fleet
-        proj_plate:    "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing", // Vehicle Plate Recognition (MATLAB)
-        proj_lake:     "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing", // Autonomous Lake Cleaning Robot (NIT Patna)
-        pub_ieee:      "https://drive.google.com/file/d/REPLACE_WITH_FILE_ID/view?usp=sharing"  // IEEE 2024 MobileNetV2 Preprint PDF
+      // 2. INDIVIDUAL GITHUB REPOSITORIES
+      repos: {
+        research_pmt:  "",
+        proj_stips:    "https://github.com/Tanu-0225/KTH-Human-Action-Recognition",
+        proj_flipkart: "",
+        proj_plate:    "https://github.com/Tanu-0225/Vehicle-Plate-Recognition",
+        proj_lake:     "",
+        pub_ieee:      "https://github.com/Tanu-0225/Abnormal-Human-Action-Recognition_"
       },
 
-      // 3. PROJECT PHOTOS, GIFS & DEMO VIDEOS
-      //    Supports: Local images/GIFs ("assets/pic.jpg", "assets/anim.gif"),
-      //              Local videos ("assets/demo.mp4"), YouTube URLs, or Google Drive links.
-      //    Leave as "" to keep the bespoke animated engineering canvas preview!
+      // 3. OPTIONAL GOOGLE DRIVE PDF REPORT LINKS (hidden automatically if empty or placeholder)
+      reports: {
+        research_pmt:  "",
+        proj_stips:    "",
+        proj_flipkart: "",
+        proj_plate:    "",
+        proj_lake:     "",
+        pub_ieee:      ""
+      },
+
+      // 4. PROJECT PHOTOS, GIFS & DEMO VIDEOS
+      //    Supports single or multi-item media slots; empty objects automatically render
+      //    the bespoke animated engineering canvas simulation!
       media: {
-        research_pmt: {
-          photo1: "", // e.g. "assets/pmt_depth_comparison.png"
-          photo2: "", // e.g. "assets/pmt_pointcloud.gif"
-          video:  ""  // e.g. "assets/pmt_demo.mp4" or YouTube / Google Drive video URL
-        },
-        proj_stips: {
-          photo1: "", // e.g. "assets/stips_keypoints.jpg"
-          photo2: "", // e.g. "assets/stips_confusion_matrix.png"
-          video:  ""  // e.g. "assets/stips_action_demo.mp4"
-        },
-        proj_flipkart: {
-          photo1: "", // e.g. "assets/flipkart_arena.jpg"
-          photo2: "", // e.g. "assets/flipkart_robot_hardware.jpg"
-          video:  ""  // e.g. "assets/flipkart_fleet_demo.mp4"
-        },
-        proj_plate: {
-          photo1: "", // e.g. "assets/plate_sobel_edges.png"
-          photo2: "", // e.g. "assets/plate_segmentation.png"
-          video:  ""  // e.g. "assets/plate_matlab_demo.mp4"
-        },
-        proj_lake: {
-          photo1: "", // e.g. "assets/lake_robot_prototype.jpg"
-          photo2: "", // e.g. "assets/lake_opencv_detection.png"
-          video:  ""  // e.g. "assets/lake_robot_run.mp4"
-        },
-        pub_ieee: {
-          photo1: "", // e.g. "assets/mobilenetv2_architecture.png"
-          photo2: "", // e.g. "assets/mobilenetv2_accuracy.png"
-          video:  ""  // e.g. "assets/mobilenetv2_edge_demo.mp4"
-        }
+        research_pmt: [],
+        proj_stips: [
+          { key: "demo_img", label: "Action Demo", src: "assets/projects/kth_action_demo.png" },
+          { key: "stips_pts", label: "Harris / STIPs", src: "assets/projects/kth_interest_points.png" },
+          { key: "conf_mat", label: "Confusion Matrix", src: "assets/projects/kth_motion_confusion_matrix.png" },
+          { key: "video", label: "Demo Video", src: "assets/projects/kth_action_demo.mp4", poster: "assets/projects/kth_action_demo.png" }
+        ],
+        proj_flipkart: [],
+        proj_plate: [
+          { key: "gif", label: "Animated Demo", src: "assets/projects/plate_synthetic_demo.gif" },
+          { key: "stages", label: "Pipeline Stages", src: "assets/projects/plate_synthetic_demo.png" },
+          { key: "video", label: "Demo Video", src: "assets/projects/plate_synthetic_demo.mp4", poster: "assets/projects/plate_synthetic_demo.png" }
+        ],
+        proj_lake: [],
+        pub_ieee: [
+          { key: "gif", label: "Patient Demo (GIF)", src: "assets/projects/patient_action_demo.gif" },
+          { key: "video", label: "Demo Video", src: "assets/projects/patient_action_demo.mp4" }
+        ]
       }
     };
 
@@ -1930,14 +2110,7 @@
       "use strict";
 
       // Active media tab state per section/project
-      const ACTIVE_TABS = {
-        research_pmt: "photo1",
-        proj_stips: "photo1",
-        proj_flipkart: "photo1",
-        proj_plate: "photo1",
-        proj_lake: "photo1",
-        pub_ieee: "photo1"
-      };
+      const ACTIVE_TABS = {};
 
       // Verified Hypersim Benchmark Data (PMT-Fast vs. MoGe-2 Baseline)
       const BENCHMARKS = {
@@ -1973,37 +2146,34 @@
 
       const PROJECTS = [
         {
-          id: "proj_stips",
-          category: "vision",
-          categoryLabel: "3D Vision & AI",
-          timeframe: "04/2020 – 06/2020",
-          metric: "90% Accuracy · 6 Actions",
-          title: "Human Action Recognition (STIPs & KNN)",
-          description: "Video-based recognition of 6 actions (walking, jogging, running, boxing, clapping, waving) using Spatio-Temporal Interest Points (STIPs), Harris 3D corner detection, background suppression, and KNN achieving 90% accuracy across illumination and viewpoint shifts.",
-          tags: ["Python", "STIPs", "Harris 3D Corners", "KNN", "Video Analytics"],
-          tabs: { photo1: "Visual / Photo 1", photo2: "Photo 2", video: "Demo Video" }
-        },
-        {
           id: "proj_flipkart",
           category: "robotics",
           categoryLabel: "Robotics & Embedded",
           timeframe: "08/2021 – 10/2021",
           metric: "Real-Time Fleet Tracking",
           title: "Autonomous Robot Fleet — Flipkart Grid 3.0",
-          description: "Real-time overhead OpenCV tracking of position & orientation across a fleet of 6×6-inch Raspberry Pi 4 flip-tray robots with Breadth-First Search (BFS) pathfinding and TCP central monitoring.",
-          tags: ["Python", "OpenCV", "Raspberry Pi 4", "BFS Pathfinding", "TCP"],
-          tabs: { photo1: "Visual / Photo 1", photo2: "Photo 2", video: "Demo Video" }
+          description: "Designed a fleet of 6×6-inch Raspberry Pi 4 flip-tray robots capable of holding 20×20×20 mm cubes and dropping items into target chutes, guided by real-time overhead OpenCV pose tracking, Breadth-First Search (BFS) pathfinding, and TCP commands.",
+          tags: ["Python", "OpenCV", "Raspberry Pi 4", "BFS Pathfinding", "TCP"]
         },
         {
           id: "proj_plate",
           category: "vision",
           categoryLabel: "3D Vision & AI",
           timeframe: "11/2022 – 12/2022",
-          metric: "95% Recognition Accuracy",
+          metric: "95% Recognition · OpenALPR Tested",
           title: "Vehicle Plate Recognition System",
-          description: "MATLAB pipeline combining morphological operations and Sobel edge detection for license plate localization, character segmentation, and recognition at 95% accuracy.",
-          tags: ["MATLAB", "Sobel Edge Detection", "Morphological Ops", "Image Processing"],
-          tabs: { photo1: "Visual / Photo 1", photo2: "Photo 2", video: "Demo Video" }
+          description: "MATLAB Image Processing pipeline combining morphological operations and Sobel edge detection to localize plates, segment characters, and recognize text (95% accuracy on target datasets; evaluated on 311 OpenALPR images and synthetic tests).",
+          tags: ["MATLAB", "Sobel Edge Detection", "Morphological Ops", "Template OCR"]
+        },
+        {
+          id: "proj_stips",
+          category: "vision",
+          categoryLabel: "3D Vision & AI",
+          timeframe: "04/2020 – 06/2020",
+          metric: "90% Accuracy · 6 Actions",
+          title: "Human Action Recognition (STIPs, Harris 3D & KNN)",
+          description: "Recognizes six KTH actions (walking, jogging, running, boxing, hand clapping, hand waving) using Spatio-Temporal Interest Points (STIPs), Harris 3D corner detection, background suppression, temporal constraints, and KNN classification (90% CV benchmark; updated repo adds HOG/HOF Bag-of-Words & Linear SVM at 86.6% across unseen subjects).",
+          tags: ["Python", "MATLAB", "STIPs", "Harris 3D", "KNN & SVM"]
         },
         {
           id: "proj_lake",
@@ -2013,8 +2183,7 @@
           metric: "ROS + OpenCV Autonomy",
           title: "Autonomous Lake Cleaning Robot — NIT Patna",
           description: "Python/OpenCV surface debris vision pipeline integrated with onboard ROS nodes and actuator firmware for autonomous water navigation and waste collection.",
-          tags: ["Python", "OpenCV", "ROS", "Onboard Firmware"],
-          tabs: { photo1: "Visual / Photo 1", photo2: "Photo 2", video: "Demo Video" }
+          tags: ["Python", "OpenCV", "ROS", "Onboard Firmware"]
         }
       ];
 
@@ -2048,41 +2217,54 @@
       // ------------------------------------------------------------------------
       // 2. MEDIA STAGE RENDERER WITH AUTOMATIC ANIMATED CANVAS FALLBACK
       // ------------------------------------------------------------------------
-      function buildMediaStage(entityId, tabLabels) {
-        const slot = ACTIVE_TABS[entityId] || "photo1";
-        const configured = (PORTFOLIO_CONFIG.media[entityId] && PORTFOLIO_CONFIG.media[entityId][slot]) || "";
-        const parsed = parseMedia(configured, slot);
+      function buildMediaStage(entityId) {
+        const items = Array.isArray(PORTFOLIO_CONFIG.media[entityId])
+          ? PORTFOLIO_CONFIG.media[entityId].filter((m) => m && m.src && m.src.trim())
+          : [];
+
+        if (!items.length) {
+          return `
+            <div class="media-stage-wrapper">
+              <div class="media-stage-viewport">
+                <canvas class="animated-stage-canvas" data-anim-type="${entityId}" aria-label="${entityId} live engineering visualization"></canvas>
+                <span class="media-caption-bar">Interactive Simulation</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const activeKey = ACTIVE_TABS[entityId] || items[0].key;
+        const activeItem = items.find((m) => m.key === activeKey) || items[0];
+        const parsed = parseMedia(activeItem.src, activeItem.key);
 
         let inner = "";
-        let caption = "";
+        let captionBar = "";
 
-        if (parsed) {
-          if (parsed.kind === "image") {
-            inner = `<img class="stage-photo" src="${parsed.src}" alt="${tabLabels[slot]}" data-lightbox-src="${parsed.src}" data-lightbox-caption="${tabLabels[slot]}" onerror="this.outerHTML='<canvas class=\\'animated-stage-canvas\\' data-anim-type=\\'${entityId}\\'></canvas>'; window.__restartStageAnims();" />`;
-            caption = parsed.caption;
-          } else if (parsed.kind === "video") {
-            inner = `<video class="stage-video" src="${parsed.src}" controls preload="metadata" playsinline muted loop></video>`;
-            caption = parsed.caption;
-          } else {
-            inner = `<iframe class="stage-iframe" src="${parsed.src}" title="${tabLabels[slot]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-            caption = parsed.caption;
-          }
-        } else {
-          inner = `<canvas class="animated-stage-canvas" data-anim-type="${entityId}" aria-label="${entityId} live engineering visualization"></canvas>`;
-          caption = slot === "video" ? "Interactive Visual Preview" : "Live Engineering Preview";
+        if (parsed && parsed.kind === "image") {
+          inner = `<img class="stage-photo" src="${parsed.src}" alt="${activeItem.label}" data-lightbox-src="${parsed.src}" data-lightbox-caption="${activeItem.label}" onerror="this.outerHTML='<canvas class=\\'animated-stage-canvas\\' data-anim-type=\\'${entityId}\\'></canvas>'; window.__restartStageAnims();" />`;
+          captionBar = `<span class="media-caption-bar">${parsed.caption}</span>`;
+        } else if (parsed && parsed.kind === "video") {
+          const posterAttr = activeItem.poster ? `poster="${activeItem.poster}"` : "";
+          inner = `<video class="stage-video" src="${parsed.src}" ${posterAttr} controls preload="metadata" playsinline muted loop></video>`;
+        } else if (parsed) {
+          inner = `<iframe class="stage-iframe" src="${parsed.src}" title="${activeItem.label}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         }
+
+        const tabsHtml = items.length > 1
+          ? `<div class="media-tabs" role="tablist">
+              ${items.map((item) => `
+                <button type="button" class="media-tab-btn ${item.key === activeItem.key ? "active" : ""}" data-switch-entity="${entityId}" data-switch-slot="${item.key}">${item.label}</button>
+              `).join("")}
+            </div>`
+          : "";
 
         return `
           <div class="media-stage-wrapper">
             <div class="media-stage-viewport">
               ${inner}
-              <span class="media-caption-bar">${caption}</span>
+              ${captionBar}
             </div>
-            <div class="media-tabs" role="tablist">
-              <button type="button" class="media-tab-btn ${slot === "photo1" ? "active" : ""}" data-switch-entity="${entityId}" data-switch-slot="photo1">${tabLabels.photo1}</button>
-              <button type="button" class="media-tab-btn ${slot === "photo2" ? "active" : ""}" data-switch-entity="${entityId}" data-switch-slot="photo2">${tabLabels.photo2}</button>
-              <button type="button" class="media-tab-btn ${slot === "video" ? "active" : ""}" data-switch-entity="${entityId}" data-switch-slot="video">${tabLabels.video}</button>
-            </div>
+            ${tabsHtml}
           </div>
         `;
       }
@@ -2514,6 +2696,104 @@
       }
 
       let currentFilter = "all";
+      let currentArtFilter = "all";
+
+      const ARTWORKS = [
+        {
+          id: "art_krishna",
+          category: "sketch",
+          medium: "Graphite & Fineliner",
+          year: "Sketchbook",
+          title: "Flute & Mandala Ink Study",
+          caption: "Layered shading paired with fine-liner mandala patterns and curved Devanagari calligraphy.",
+          src: "assets/art/krishna_mandala_sketch.jpg"
+        },
+        {
+          id: "art_monarch",
+          category: "painting",
+          medium: "Watercolor & Gouache",
+          year: "11 / 2021",
+          title: "Monarch Wing at Dusk",
+          caption: "Warm sunset wash with hand-painted wing venation and fine star highlights.",
+          src: "assets/art/monarch_sunset_painting.jpg"
+        },
+        {
+          id: "art_hogwarts",
+          category: "painting",
+          medium: "Watercolor & Ink",
+          year: "Illustration",
+          title: "Platform 9¾ & Castle Wash",
+          caption: "Loose pen-and-ink architecture layered over a warm-to-cool watercolor wash.",
+          src: "assets/art/hogwarts_watercolor.jpg"
+        },
+        {
+          id: "art_lion",
+          category: "sketch",
+          medium: "Pencil & Ink Doodle",
+          year: "Creature Study",
+          title: "Doodle-Mane Lion",
+          caption: "A realistic lion face emerging out of dozens of tiny hand-drawn characters and motifs.",
+          src: "assets/art/lion_doodle_sketch.jpg"
+        },
+        {
+          id: "art_portrait",
+          category: "sketch",
+          medium: "Graphite & Ink",
+          year: "Surrealist Study",
+          title: "Patterned Thought Portrait",
+          caption: "Expressive profile filled with geometric hatching, botanical leaves, and fluid ink lines.",
+          src: "assets/art/surreal_portrait_doodle.jpg"
+        },
+        {
+          id: "art_triptych",
+          category: "painting",
+          medium: "Marker & Ink",
+          year: "10 / 2021",
+          title: "Chromatic Line Triptych",
+          caption: "Three bold continuous-line color panels exploring rhythm, contrast, and spontaneous forms.",
+          src: "assets/art/abstract_triptych.jpg"
+        }
+      ];
+
+      function isConfiguredUrl(url) {
+        return Boolean(
+          url &&
+          url.trim() &&
+          url.trim() !== "#" &&
+          !url.includes("REPLACE_WITH_FILE_ID") &&
+          !url.includes("YOUR_GITHUB_USERNAME")
+        );
+      }
+
+      const GITHUB_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`;
+      const DRIVE_ICON_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.73 0l6.56 11.5h6.85L16.29 3.5H9.44zm5.85 12.5H2.15l-1 1.75L4.58 21h14.84l3.43-5H15.29z"/></svg>`;
+
+      function buildActionButtons(entityId, hasPrimaryAlready = false) {
+        const repoUrl = PORTFOLIO_CONFIG.repos[entityId];
+        const reportUrl = PORTFOLIO_CONFIG.reports[entityId];
+        const buttons = [];
+
+        if (isConfiguredUrl(repoUrl)) {
+          buttons.push(`
+            <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" class="pill-btn ${hasPrimaryAlready ? "" : "primary"}">
+              ${GITHUB_ICON_SVG}
+              <span>GitHub Repo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          `);
+        }
+        if (isConfiguredUrl(reportUrl)) {
+          const isFirst = !hasPrimaryAlready && buttons.length === 0;
+          buttons.push(`
+            <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" class="pill-btn ${isFirst ? "primary" : ""}">
+              ${DRIVE_ICON_SVG}
+              <span>Report (PDF)</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          `);
+        }
+        return buttons.join("");
+      }
 
       function renderProjects() {
         const stack = document.getElementById("projectsStack");
@@ -2525,7 +2805,7 @@
         stack.innerHTML = list.map((p, idx) => {
           const isEven = idx % 2 === 1;
           const isVision = p.category === "vision";
-          const reportUrl = PORTFOLIO_CONFIG.reports[p.id] || "#";
+          const actionsHtml = buildActionButtons(p.id);
 
           return `
             <article class="sculpted-surface hoverable project-row ${isEven ? "media-left" : ""}">
@@ -2548,17 +2828,11 @@
                   ${p.tags.map((t) => `<span class="tech-pill">${t}</span>`).join("")}
                 </div>
 
-                <div class="project-actions">
-                  <a href="${reportUrl}" target="_blank" rel="noopener noreferrer" class="pill-btn primary">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.71 3.5L1.15 15l3.43 6 6.55-11.5L7.71 3.5zm1.73 0l6.56 11.5h6.85L16.29 3.5H9.44zm5.85 12.5H2.15l-1 1.75L4.58 21h14.84l3.43-5H15.29z"/></svg>
-                    <span>Google Drive Report (PDF)</span>
-                    <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
+                ${actionsHtml ? `<div class="project-actions">${actionsHtml}</div>` : ""}
               </div>
 
               <div class="project-media-col" style="position: relative; z-index: 1;">
-                ${buildMediaStage(p.id, p.tabs)}
+                ${buildMediaStage(p.id)}
               </div>
             </article>
           `;
@@ -2567,45 +2841,90 @@
         startStageAnimations();
       }
 
+      function renderArtworks() {
+        const grid = document.getElementById("artGalleryGrid");
+        if (!grid) return;
+        const list = currentArtFilter === "all"
+          ? ARTWORKS
+          : ARTWORKS.filter((a) => a.category === currentArtFilter);
+
+        grid.innerHTML = list.map((a) => `
+          <article class="sculpted-surface hoverable art-card">
+            <div class="art-mat" data-lightbox-src="${a.src}" data-lightbox-caption="${a.title} · ${a.medium} (${a.year})" role="button" tabindex="0" aria-label="Expand ${a.title}">
+              <img src="${a.src}" alt="${a.title} — ${a.medium}" loading="lazy" />
+              <span class="art-zoom-chip">Click to expand</span>
+            </div>
+            <div class="art-card-body">
+              <div class="art-card-top">
+                <span class="art-medium-tag">${a.medium}</span>
+                <span class="meta-pill warm">${a.year}</span>
+              </div>
+              <h3 class="art-title">${a.title}</h3>
+              <p class="art-caption">${a.caption}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+
       function renderStandaloneMedia() {
         const resMount = document.getElementById("researchMediaMount");
         if (resMount) {
-          resMount.innerHTML = buildMediaStage("research_pmt", {
-            photo1: "Visual / Photo 1",
-            photo2: "Photo 2",
-            video: "Demo Video"
-          });
+          resMount.innerHTML = buildMediaStage("research_pmt");
         }
         const pubMount = document.getElementById("pubMediaMount");
         if (pubMount) {
-          pubMount.innerHTML = buildMediaStage("pub_ieee", {
-            photo1: "Visual / Photo 1",
-            photo2: "Photo 2",
-            video: "Demo Video"
-          });
+          pubMount.innerHTML = buildMediaStage("pub_ieee");
         }
         startStageAnimations();
       }
 
       function hydrateStaticLinks() {
-        document.getElementById("heroCvBtn").href = PORTFOLIO_CONFIG.cvDriveUrl || "#";
-        document.getElementById("heroGithubBtn").href = PORTFOLIO_CONFIG.githubUrl || "#";
-        document.getElementById("researchReportBtn").href = PORTFOLIO_CONFIG.reports.research_pmt || "#";
-        document.getElementById("pubReportBtn").href = PORTFOLIO_CONFIG.reports.pub_ieee || "#";
+        const cvBtn = document.getElementById("heroCvBtn");
+        if (isConfiguredUrl(PORTFOLIO_CONFIG.cvDriveUrl)) {
+          cvBtn.href = PORTFOLIO_CONFIG.cvDriveUrl;
+          cvBtn.style.display = "inline-flex";
+        } else {
+          cvBtn.style.display = "none";
+        }
 
+        const ghBtn = document.getElementById("heroGithubBtn");
+        if (isConfiguredUrl(PORTFOLIO_CONFIG.githubUrl)) {
+          ghBtn.href = PORTFOLIO_CONFIG.githubUrl;
+          ghBtn.style.display = "inline-flex";
+        } else {
+          ghBtn.style.display = "none";
+        }
+
+        const resActions = document.getElementById("researchActions");
+        if (resActions) {
+          const resBtns = buildActionButtons("research_pmt");
+          resActions.innerHTML = resBtns;
+          resActions.style.display = resBtns ? "flex" : "none";
+        }
+
+        const pubActions = document.getElementById("pubActions");
+        if (pubActions) {
+          const extra = buildActionButtons("pub_ieee", true);
+          if (extra) pubActions.insertAdjacentHTML("beforeend", extra);
+        }
+
+        const portraitBtn = document.getElementById("heroPortraitBtn");
         const img = document.getElementById("heroAvatarImg");
         const fallback = document.getElementById("heroAvatarFallback");
         if (PORTFOLIO_CONFIG.profilePhoto && PORTFOLIO_CONFIG.profilePhoto.trim()) {
           img.src = PORTFOLIO_CONFIG.profilePhoto;
+          if (portraitBtn) portraitBtn.setAttribute("data-lightbox-src", PORTFOLIO_CONFIG.profilePhoto);
           img.style.display = "block";
           fallback.style.display = "none";
           img.onerror = function () {
             img.style.display = "none";
             fallback.style.display = "inline-block";
+            if (portraitBtn) portraitBtn.removeAttribute("data-lightbox-src");
           };
         } else {
           img.style.display = "none";
           fallback.style.display = "inline-block";
+          if (portraitBtn) portraitBtn.removeAttribute("data-lightbox-src");
         }
       }
 
@@ -2801,7 +3120,23 @@
         renderProjects();
       });
 
+      document.getElementById("artFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-art-filter]");
+        if (!btn) return;
+        document.querySelectorAll("#artFilterBar button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentArtFilter = btn.getAttribute("data-art-filter");
+        renderArtworks();
+      });
+
       const lightbox = document.getElementById("lightboxModal");
+      function openLightbox(src, caption) {
+        if (!src) return;
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("lightboxCaption").textContent = caption || "";
+        lightbox.classList.add("open");
+      }
+
       document.addEventListener("click", (e) => {
         const tab = e.target.closest("button[data-switch-entity]");
         if (tab) {
@@ -2812,11 +3147,22 @@
           return;
         }
 
-        const photo = e.target.closest("img[data-lightbox-src]");
-        if (photo) {
-          document.getElementById("lightboxImg").src = photo.getAttribute("data-lightbox-src");
-          document.getElementById("lightboxCaption").textContent = photo.getAttribute("data-lightbox-caption") || "";
-          lightbox.classList.add("open");
+        const lbTrigger = e.target.closest("[data-lightbox-src]");
+        if (lbTrigger) {
+          openLightbox(
+            lbTrigger.getAttribute("data-lightbox-src"),
+            lbTrigger.getAttribute("data-lightbox-caption") || ""
+          );
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-lightbox-src]")) {
+          e.preventDefault();
+          openLightbox(
+            e.target.getAttribute("data-lightbox-src"),
+            e.target.getAttribute("data-lightbox-caption") || ""
+          );
         }
       });
 
@@ -2830,6 +3176,7 @@
         renderBenchmarks("vitl4");
         renderStandaloneMedia();
         renderProjects();
+        renderArtworks();
         initHero3DCanvas();
       });
     })();
