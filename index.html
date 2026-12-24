@@ -421,7 +421,7 @@
     }
 
     /* ==========================================================================
-       5. HERO SECTION — ASYMMETRICAL EDITORIAL SPLIT + INTERACTIVE 3D FRUSTUM
+       5. HERO SECTION
        ========================================================================== */
     .hero-section {
       padding: 36px 0 28px;
@@ -437,8 +437,6 @@
     @media (min-width: 960px) {
       .hero-shell {
         padding: 46px;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 44px;
       }
     }
 
@@ -563,62 +561,6 @@
       gap: 10px;
     }
 
-    /* Right Hero Visual Pod */
-    .hero-visual-pod {
-      position: relative;
-      border-radius: 24px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow: hidden;
-    }
-
-    .hero-canvas-stage {
-      position: relative;
-      width: 100%;
-      height: 310px;
-      border-radius: 18px;
-      background: radial-gradient(circle at 52% 48%, var(--accent-cyan-soft), transparent 72%), var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      overflow: hidden;
-      cursor: grab;
-      touch-action: none;
-    }
-    .hero-canvas-stage:active { cursor: grabbing; }
-    #hero3DCanvas { width: 100%; height: 100%; }
-
-    .hero-stage-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      background: var(--bg-nav);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-hairline);
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-secondary);
-      pointer-events: none;
-    }
-
-    .canvas-controls-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 0 4px;
-    }
-
     .segmented-pill {
       display: inline-flex;
       flex-wrap: wrap;
@@ -642,12 +584,6 @@
     }
     html[data-theme="dark"] .segmented-pill button.active {
       color: #061826;
-    }
-
-    .canvas-hint {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-muted);
     }
 
     /* ==========================================================================
@@ -1449,7 +1385,7 @@
   <main id="top" class="container">
 
     <!-- ==========================================================================
-         HERO SECTION — ASYMMETRICAL EDITORIAL SPLIT
+         HERO SECTION
          ========================================================================== -->
     <section class="hero-section">
       <div class="sculpted-surface hero-shell">
@@ -1517,26 +1453,6 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               <span>Email</span>
             </a>
-          </div>
-        </div>
-
-        <!-- Right Interactive 3D Point-Map & Camera Frustum Pod -->
-        <div class="hero-visual-pod" style="position: relative; z-index: 1;">
-          <div class="hero-canvas-stage" id="heroCanvasStage" aria-label="Interactive 3D Point-Map and Camera Frustum">
-            <div class="hero-stage-badge">
-              <span class="via-dot" aria-hidden="true"></span>
-              <span>3D Point-Map &amp; Camera Frustum</span>
-            </div>
-
-            <canvas id="hero3DCanvas"></canvas>
-          </div>
-
-          <div class="canvas-controls-bar">
-            <div class="segmented-pill" role="tablist" aria-label="3D Visualization Mode">
-              <button type="button" class="active" data-render-mode="cloud">POINT_CLOUD</button>
-              <button type="button" data-render-mode="mesh">SURFACE_MESH</button>
-            </div>
-            <span class="canvas-hint">Drag to rotate · 3D Frustum</span>
           </div>
         </div>
       </div>
@@ -1986,7 +1902,7 @@
       </div>
 
       <p class="creative-intro">
-        Before equations and point clouds, a lot of my thinking starts on paper. Outside research and firmware, I love painting, doodling, sketching, and reading—click any piece below to inspect the full-resolution details.
+        Before equations and point clouds, a lot of my thinking starts on paper. Outside research and firmware, I love painting, doodling, sketching, and reading.
       </p>
 
       <div class="tech-pills" style="margin-bottom: 24px;">
@@ -2929,161 +2845,7 @@
       }
 
       // ------------------------------------------------------------------------
-      // 5. HERO INTERACTIVE 3D POINT-MAP & CAMERA FRUSTUM CANVAS
-      // ------------------------------------------------------------------------
-      function initHero3DCanvas() {
-        const canvas = document.getElementById("hero3DCanvas");
-        const stage = document.getElementById("heroCanvasStage");
-        if (!canvas || !stage) return;
-
-        const ctx = canvas.getContext("2d");
-        let w = 0, h = 0, mode = "cloud";
-        let yaw = 0.42, pitch = -0.34, targetYaw = 0.42, targetPitch = -0.34;
-        let dragging = false, lastX = 0, lastY = 0;
-
-        const cols = 22, rows = 16, pts = [];
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const u = (c / (cols - 1)) * 2 - 1;
-            const v = (r / (rows - 1)) * 2 - 1;
-            const z = 2.45 + 0.42 * Math.sin(u * 2.5) * Math.cos(v * 2.1) + 0.24 * (u * u - v * v * 0.4);
-            pts.push({ x: u * 1.45, y: v * 0.95, z });
-          }
-        }
-
-        function resize() {
-          const rect = stage.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          w = rect.width;
-          h = rect.height;
-          canvas.width = Math.round(w * dpr);
-          canvas.height = Math.round(h * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        }
-        window.addEventListener("resize", resize);
-
-        const onStart = (x, y) => { dragging = true; lastX = x; lastY = y; };
-        const onMove = (x, y) => {
-          if (!dragging) return;
-          targetYaw += (x - lastX) * 0.008;
-          targetPitch = Math.max(-0.95, Math.min(0.45, targetPitch + (y - lastY) * 0.006));
-          lastX = x; lastY = y;
-        };
-        const onEnd = () => { dragging = false; };
-
-        stage.addEventListener("mousedown", (e) => onStart(e.clientX, e.clientY));
-        window.addEventListener("mousemove", (e) => onMove(e.clientX, e.clientY));
-        window.addEventListener("mouseup", onEnd);
-        stage.addEventListener("touchstart", (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-        stage.addEventListener("touchmove", (e) => { if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-        stage.addEventListener("touchend", onEnd);
-
-        document.querySelectorAll("[data-render-mode]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            document.querySelectorAll("[data-render-mode]").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            mode = btn.getAttribute("data-render-mode");
-          });
-        });
-
-        function project(pt, cyaw, syaw, cp, sp, cx, cy, focal) {
-          const dz = pt.z - 2.35;
-          const rx = pt.x * cyaw - dz * syaw;
-          const rz1 = pt.x * syaw + dz * cyaw;
-          const ry = pt.y * cp - rz1 * sp;
-          const rz = pt.y * sp + rz1 * cp + 2.85;
-          const s = focal / Math.max(0.6, rz);
-          return { sx: cx + rx * s, sy: cy + ry * s, depth: rz };
-        }
-
-        let t = 0;
-        function animate() {
-          t += 0.011;
-          if (!dragging) targetYaw += 0.0022;
-          yaw += (targetYaw - yaw) * 0.08;
-          pitch += (targetPitch - pitch) * 0.08;
-
-          ctx.clearRect(0, 0, w, h);
-          const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-          const cyanRGB = isDark ? "56, 189, 248" : "2, 132, 199";
-          const emRGB = isDark ? "52, 211, 153" : "5, 150, 105";
-
-          const cx = w * 0.54, cy = h * 0.58, focal = Math.min(w, h) * 1.12;
-          const cyaw = Math.cos(yaw), syaw = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-
-          // Camera Frustum
-          const origin = project({ x: 0, y: -0.15, z: 0.72 }, cyaw, syaw, cp, sp, cx, cy, focal);
-          const corners = [
-            project({ x: -0.95, y: -0.62, z: 2.0 }, cyaw, syaw, cp, sp, cx, cy, focal),
-            project({ x: 0.95, y: -0.62, z: 2.0 }, cyaw, syaw, cp, sp, cx, cy, focal),
-            project({ x: 0.95, y: 0.56, z: 2.0 }, cyaw, syaw, cp, sp, cx, cy, focal),
-            project({ x: -0.95, y: 0.56, z: 2.0 }, cyaw, syaw, cp, sp, cx, cy, focal)
-          ];
-
-          ctx.strokeStyle = `rgba(${emRGB}, ${isDark ? 0.5 : 0.44})`;
-          ctx.lineWidth = 1.25;
-          corners.forEach((c) => {
-            ctx.beginPath();
-            ctx.moveTo(origin.sx, origin.sy);
-            ctx.lineTo(c.sx, c.sy);
-            ctx.stroke();
-          });
-          ctx.beginPath();
-          corners.forEach((c, i) => { if (i === 0) ctx.moveTo(c.sx, c.sy); else ctx.lineTo(c.sx, c.sy); });
-          ctx.closePath();
-          ctx.stroke();
-
-          ctx.fillStyle = `rgb(${emRGB})`;
-          ctx.beginPath();
-          ctx.arc(origin.sx, origin.sy, 3.6, 0, Math.PI * 2);
-          ctx.fill();
-
-          const proj = pts.map((p) => {
-            const zAnim = p.z + 0.11 * Math.sin(t * 1.8 + p.x * 2.1 + p.y * 1.8);
-            return project({ x: p.x, y: p.y, z: zAnim }, cyaw, syaw, cp, sp, cx, cy, focal);
-          });
-
-          if (mode === "mesh") {
-            ctx.strokeStyle = `rgba(${cyanRGB}, ${isDark ? 0.34 : 0.28})`;
-            ctx.lineWidth = 1;
-            for (let r = 0; r < rows; r++) {
-              ctx.beginPath();
-              for (let c = 0; c < cols; c++) {
-                const p = proj[r * cols + c];
-                if (c === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
-              }
-              ctx.stroke();
-            }
-            for (let c = 0; c < cols; c++) {
-              ctx.beginPath();
-              for (let r = 0; r < rows; r++) {
-                const p = proj[r * cols + c];
-                if (r === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
-              }
-              ctx.stroke();
-            }
-          }
-
-          proj.forEach((p) => {
-            const norm = Math.max(0, Math.min(1, 1.38 - p.depth * 0.31));
-            const rad = mode === "cloud" ? 1.7 + norm * 1.5 : 1.15 + norm * 0.7;
-            ctx.fillStyle = norm > 0.62
-              ? `rgba(${emRGB}, ${(0.35 + norm * 0.55).toFixed(2)})`
-              : `rgba(${cyanRGB}, ${(0.28 + norm * 0.62).toFixed(2)})`;
-            ctx.beginPath();
-            ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
-            ctx.fill();
-          });
-
-          requestAnimationFrame(animate);
-        }
-
-        resize();
-        animate();
-      }
-
-      // ------------------------------------------------------------------------
-      // 6. EVENT LISTENERS (THEME, FILTERS, TABS, LIGHTBOX, MOBILE DRAWER)
+      // 5. EVENT LISTENERS (THEME, FILTERS, TABS, LIGHTBOX, MOBILE DRAWER)
       // ------------------------------------------------------------------------
       const themeBtn = document.getElementById("themeToggleBtn");
       const themeIcon = document.getElementById("themeIcon");
@@ -3177,7 +2939,6 @@
         renderStandaloneMedia();
         renderProjects();
         renderArtworks();
-        initHero3DCanvas();
       });
     })();
   </script>
