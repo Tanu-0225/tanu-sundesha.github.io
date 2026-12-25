@@ -409,6 +409,19 @@
       line-height: 1.15;
     }
 
+    .section-title-lg {
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1.05;
+    }
+    .section-subtitle {
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.7vw, 1.2rem);
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
     .section-trace-line {
       flex: 1;
       min-width: 80px;
@@ -471,14 +484,17 @@
     .hero-identity {
       display: flex;
       align-items: center;
-      gap: 18px;
-      margin-bottom: 14px;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    @media (min-width: 768px) {
+      .hero-identity { gap: 24px; }
     }
 
     .hero-portrait-btn {
-      width: 88px;
-      height: 88px;
-      border-radius: 22px;
+      width: 104px;
+      height: 104px;
+      border-radius: 28px;
       overflow: hidden;
       border: 2px solid var(--accent-cyan-border);
       box-shadow: 0 10px 24px -10px rgba(2, 132, 199, 0.35), 0 0 0 4px var(--accent-cyan-soft);
@@ -502,8 +518,9 @@
     }
     @media (min-width: 768px) {
       .hero-portrait-btn {
-        width: 98px;
-        height: 98px;
+        width: 176px;
+        height: 176px;
+        border-radius: 34px;
       }
     }
 
@@ -537,7 +554,8 @@
     .hero-bio {
       font-size: 0.99rem;
       color: var(--ink-secondary);
-      max-width: 58ch;
+      max-width: none;
+      width: 100%;
       margin-bottom: 18px;
     }
 
@@ -833,7 +851,7 @@
     }
 
     /* ==========================================================================
-       8. EXPERIENCE TIMELINE — CURVED PCB SIGNAL BUS (NODE_01 – NODE_05)
+       8. EXPERIENCE TIMELINE
        ========================================================================== */
     .timeline-bus {
       position: relative;
@@ -913,17 +931,6 @@
       gap: 10px;
       margin-bottom: 12px;
     }
-
-    .node-id-tag {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--accent-cyan);
-      letter-spacing: 0.05em;
-      margin-bottom: 3px;
-      display: block;
-    }
-    .node-id-tag.emerald { color: var(--accent-emerald); }
 
     .exp-role {
       font-family: var(--font-display);
@@ -1160,35 +1167,34 @@
       margin-bottom: 24px;
     }
 
-    .art-gallery-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-    @media (min-width: 640px) {
-      .art-gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-    @media (min-width: 980px) {
-      .art-gallery-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+    .art-carousel {
+      position: relative;
     }
 
-    .art-card {
-      padding: 16px;
-      border-radius: var(--radius-card);
+    .art-track {
+      position: relative;
       display: flex;
-      flex-direction: column;
-      gap: 14px;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      border-radius: var(--radius-card);
+      outline-offset: 4px;
+    }
+    .art-track::-webkit-scrollbar { display: none; }
+
+    .art-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      margin: 0;
     }
 
     .art-mat {
-      position: relative;
-      height: 300px;
-      padding: 14px;
-      border-radius: 16px;
+      height: clamp(320px, 62vw, 580px);
+      padding: 22px;
+      border-radius: var(--radius-card);
       background: var(--art-mat-bg);
       border: 1px solid var(--border-hairline);
       display: flex;
@@ -1203,64 +1209,68 @@
       height: 100%;
       object-fit: contain;
       border-radius: 8px;
-      transition: transform 0.32s ease;
-      filter: drop-shadow(0 8px 18px rgba(15, 23, 42, 0.14));
-    }
-    .art-card:hover .art-mat img {
-      transform: scale(1.03);
+      filter: drop-shadow(0 10px 22px rgba(15, 23, 42, 0.16));
     }
 
-    .art-zoom-chip {
+    .art-nav {
       position: absolute;
-      right: 10px;
-      bottom: 10px;
-      padding: 4px 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-primary);
+      font-size: 1.7rem;
+      line-height: 1;
+      padding-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .art-nav:hover { background: var(--bg-surface); transform: translateY(-50%) scale(1.07); }
+    .art-nav.prev { left: 14px; }
+    .art-nav.next { right: 14px; }
+
+    .art-counter {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      z-index: 2;
+      padding: 4px 11px;
       border-radius: var(--radius-pill);
       background: var(--bg-nav);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border-hairline);
       font-family: var(--font-mono);
-      font-size: 0.67rem;
+      font-size: 0.72rem;
       color: var(--ink-secondary);
-      opacity: 0.9;
       pointer-events: none;
     }
 
-    .art-card-body {
+    .art-dots {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding: 0 4px 4px;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 18px;
     }
-
-    .art-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .art-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background-color 0.2s ease, width 0.25s ease;
     }
-
-    .art-medium-tag {
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent-warm);
-    }
-
-    .art-title {
-      font-family: var(--font-display);
-      font-size: 1.04rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-
-    .art-caption {
-      font-size: 0.85rem;
-      color: var(--ink-secondary);
-      line-height: 1.5;
+    .art-dot.active {
+      width: 26px;
+      border-radius: 6px;
+      background: var(--accent-warm);
     }
 
     .meta-pill.warm {
@@ -1522,15 +1532,11 @@
     </section>
 
     <!-- ==========================================================================
-         SECTION 2: EXPERIENCE (CURVED PCB SIGNAL BUS TIMELINE — NODE_01 TO NODE_05)
+         SECTION 2: EXPERIENCE
          ========================================================================== -->
     <section id="experience" class="section-block">
       <div class="section-header">
         <div>
-          <div class="section-kicker emerald">
-            <span class="via-dot emerald" aria-hidden="true"></span>
-            <span>02 / PCB Signal Bus Timeline</span>
-          </div>
           <h2 class="section-title">Professional Experience</h2>
         </div>
         <div class="section-trace-line" aria-hidden="true">
@@ -1542,12 +1548,10 @@
       </div>
 
       <div class="timeline-bus">
-        <!-- NODE_01 -->
         <article class="sculpted-surface hoverable timeline-node">
           <span class="timeline-pad" aria-hidden="true"></span>
           <div class="exp-header">
             <div>
-              <span class="node-id-tag">NODE_01 // 3D VISION RESEARCH</span>
               <h3 class="exp-role">Research Intern</h3>
               <p class="exp-org">Eindhoven University of Technology, Netherlands</p>
             </div>
@@ -1567,12 +1571,10 @@
           </div>
         </article>
 
-        <!-- NODE_02 -->
         <article class="sculpted-surface hoverable timeline-node">
           <span class="timeline-pad emerald" aria-hidden="true"></span>
           <div class="exp-header">
             <div>
-              <span class="node-id-tag emerald">NODE_02 // PRODUCTION EV FIRMWARE</span>
               <h3 class="exp-role">Embedded Software Developer</h3>
               <p class="exp-org emerald">Vecmocon Technologies Pvt. Ltd., Delhi</p>
             </div>
@@ -1594,12 +1596,10 @@
           </div>
         </article>
 
-        <!-- NODE_03 -->
         <article class="sculpted-surface hoverable timeline-node">
           <span class="timeline-pad emerald" aria-hidden="true"></span>
           <div class="exp-header">
             <div>
-              <span class="node-id-tag emerald">NODE_03 // AUTONOMOUS UAV SYSTEMS</span>
               <h3 class="exp-role">Embedded System Developer</h3>
               <p class="exp-org emerald">Aerial IQ Pvt. Ltd.</p>
             </div>
@@ -1616,12 +1616,10 @@
           </div>
         </article>
 
-        <!-- NODE_04 -->
         <article class="sculpted-surface hoverable timeline-node">
           <span class="timeline-pad emerald" aria-hidden="true"></span>
           <div class="exp-header">
             <div>
-              <span class="node-id-tag emerald">NODE_04 // BMS &amp; ENERGY METERING</span>
               <h3 class="exp-role">Firmware Developer Intern</h3>
               <p class="exp-org emerald">Elecbits Technology Pvt. Ltd.</p>
             </div>
@@ -1639,12 +1637,10 @@
           </div>
         </article>
 
-        <!-- NODE_05 -->
         <article class="sculpted-surface hoverable timeline-node">
           <span class="timeline-pad" aria-hidden="true"></span>
           <div class="exp-header">
             <div>
-              <span class="node-id-tag">NODE_05 // ROBOTICS PERCEPTION</span>
               <h3 class="exp-role">Research Intern</h3>
               <p class="exp-org">National Institute of Technology, Patna</p>
             </div>
@@ -1668,11 +1664,8 @@
     <section id="projects" class="section-block">
       <div class="section-header">
         <div>
-          <div class="section-kicker">
-            <span class="via-dot" aria-hidden="true"></span>
-            <span>03 / Selected Projects</span>
-          </div>
-          <h2 class="section-title">Vision &amp; Robotics Showcase</h2>
+          <h2 class="section-title section-title-lg">Projects</h2>
+          <p class="section-subtitle">Vision &amp; Robotics Showcase</p>
         </div>
 
         <div class="filter-pills" id="projectFilterBar" role="tablist" aria-label="Filter projects">
@@ -1891,26 +1884,19 @@
           </div>
           <h2 class="section-title">Painting, Doodling &amp; Sketching</h2>
         </div>
-
-        <div class="filter-pills" id="artFilterBar" role="tablist" aria-label="Filter artworks">
-          <button type="button" class="filter-pill active" data-art-filter="all">All (6)</button>
-          <button type="button" class="filter-pill" data-art-filter="painting">Paintings</button>
-          <button type="button" class="filter-pill" data-art-filter="sketch">Sketches &amp; Doodles</button>
-        </div>
       </div>
 
       <p class="creative-intro">
         I love painting, doodling, sketching, and reading.
       </p>
 
-      <div class="tech-pills" style="margin-bottom: 24px;">
-        <span class="tech-pill">Watercolor &amp; Gouache</span>
-        <span class="tech-pill">Fineliner &amp; Mandala Sketching</span>
-        <span class="tech-pill">Spontaneous Doodling</span>
-        <span class="tech-pill">Reading</span>
+      <div class="art-carousel" id="artCarousel" role="region" aria-roledescription="carousel" aria-label="Artwork collection">
+        <div class="art-track" id="artTrack" tabindex="0"></div>
+        <button type="button" class="art-nav prev" id="artPrev" aria-label="Previous artwork">&#8249;</button>
+        <button type="button" class="art-nav next" id="artNext" aria-label="Next artwork">&#8250;</button>
+        <span class="art-counter" id="artCounter" aria-live="polite"></span>
       </div>
-
-      <div id="artGalleryGrid" class="art-gallery-grid"></div>
+      <div class="art-dots" id="artDots" role="tablist" aria-label="Choose artwork"></div>
     </section>
   </main>
 
@@ -2003,7 +1989,9 @@
           { key: "conf_mat", label: "Confusion Matrix", src: "assets/projects/kth_motion_confusion_matrix.png" },
           { key: "video", label: "Demo Video", src: "assets/projects/kth_action_demo.mp4", poster: "assets/projects/kth_action_demo.png" }
         ],
-        proj_flipkart: [],
+        proj_flipkart: [
+          { key: "gif", label: "Animated Demo", src: "assets/projects/5c23ce35-3423-47e6-9b34-4d4e45c5295f.gif" }
+        ],
         proj_plate: [
           { key: "gif", label: "Animated Demo", src: "assets/projects/plate_synthetic_demo.gif" },
           { key: "stages", label: "Pipeline Stages", src: "assets/projects/plate_synthetic_demo.png" },
@@ -2610,63 +2598,13 @@
       }
 
       let currentFilter = "all";
-      let currentArtFilter = "all";
-
       const ARTWORKS = [
-        {
-          id: "art_krishna",
-          category: "sketch",
-          medium: "Graphite & Fineliner",
-          year: "Sketchbook",
-          title: "Flute & Mandala Ink Study",
-          caption: "Layered shading paired with fine-liner mandala patterns and curved Devanagari calligraphy.",
-          src: "assets/art/krishna_mandala_sketch.jpg"
-        },
-        {
-          id: "art_monarch",
-          category: "painting",
-          medium: "Watercolor & Gouache",
-          year: "11 / 2021",
-          title: "Monarch Wing at Dusk",
-          caption: "Warm sunset wash with hand-painted wing venation and fine star highlights.",
-          src: "assets/art/monarch_sunset_painting.jpg"
-        },
-        {
-          id: "art_hogwarts",
-          category: "painting",
-          medium: "Watercolor & Ink",
-          year: "Illustration",
-          title: "Platform 9¾ & Castle Wash",
-          caption: "Loose pen-and-ink architecture layered over a warm-to-cool watercolor wash.",
-          src: "assets/art/hogwarts_watercolor.jpg"
-        },
-        {
-          id: "art_lion",
-          category: "sketch",
-          medium: "Pencil & Ink Doodle",
-          year: "Creature Study",
-          title: "Doodle-Mane Lion",
-          caption: "A realistic lion face emerging out of dozens of tiny hand-drawn characters and motifs.",
-          src: "assets/art/lion_doodle_sketch.jpg"
-        },
-        {
-          id: "art_portrait",
-          category: "sketch",
-          medium: "Graphite & Ink",
-          year: "Surrealist Study",
-          title: "Patterned Thought Portrait",
-          caption: "Expressive profile filled with geometric hatching, botanical leaves, and fluid ink lines.",
-          src: "assets/art/surreal_portrait_doodle.jpg"
-        },
-        {
-          id: "art_triptych",
-          category: "painting",
-          medium: "Marker & Ink",
-          year: "10 / 2021",
-          title: "Chromatic Line Triptych",
-          caption: "Three bold continuous-line color panels exploring rhythm, contrast, and spontaneous forms.",
-          src: "assets/art/abstract_triptych.jpg"
-        }
+        { src: "assets/art/krishna_mandala_sketch.jpg", alt: "Flute & Mandala Ink Study" },
+        { src: "assets/art/monarch_sunset_painting.jpg", alt: "Monarch Wing at Dusk" },
+        { src: "assets/art/hogwarts_watercolor.jpg", alt: "Platform 9¾ & Castle Wash" },
+        { src: "assets/art/lion_doodle_sketch.jpg", alt: "Doodle-Mane Lion" },
+        { src: "assets/art/surreal_portrait_doodle.jpg", alt: "Patterned Thought Portrait" },
+        { src: "assets/art/abstract_triptych.jpg", alt: "Chromatic Line Triptych" }
       ];
 
       function isConfiguredUrl(url) {
@@ -2756,28 +2694,67 @@
       }
 
       function renderArtworks() {
-        const grid = document.getElementById("artGalleryGrid");
-        if (!grid) return;
-        const list = currentArtFilter === "all"
-          ? ARTWORKS
-          : ARTWORKS.filter((a) => a.category === currentArtFilter);
+        const track = document.getElementById("artTrack");
+        const dots = document.getElementById("artDots");
+        const counter = document.getElementById("artCounter");
+        const prev = document.getElementById("artPrev");
+        const next = document.getElementById("artNext");
+        if (!track || !dots) return;
 
-        grid.innerHTML = list.map((a) => `
-          <article class="sculpted-surface hoverable art-card">
-            <div class="art-mat" data-lightbox-src="${a.src}" data-lightbox-caption="${a.title} · ${a.medium} (${a.year})" role="button" tabindex="0" aria-label="Expand ${a.title}">
-              <img src="${a.src}" alt="${a.title} — ${a.medium}" loading="lazy" />
-              <span class="art-zoom-chip">Click to expand</span>
+        track.innerHTML = ARTWORKS.map((a, i) => `
+          <figure class="art-slide" aria-roledescription="slide" aria-label="${i + 1} of ${ARTWORKS.length}">
+            <div class="art-mat" data-lightbox-src="${a.src}" role="button" tabindex="0" aria-label="Expand artwork ${i + 1}">
+              <img src="${a.src}" alt="${a.alt}" ${i === 0 ? "" : 'loading="lazy"'} draggable="false" />
             </div>
-            <div class="art-card-body">
-              <div class="art-card-top">
-                <span class="art-medium-tag">${a.medium}</span>
-                <span class="meta-pill warm">${a.year}</span>
-              </div>
-              <h3 class="art-title">${a.title}</h3>
-              <p class="art-caption">${a.caption}</p>
-            </div>
-          </article>
+          </figure>
         `).join("");
+
+        dots.innerHTML = ARTWORKS.map((a, i) =>
+          `<button type="button" class="art-dot" data-art-index="${i}" aria-label="Go to artwork ${i + 1}"></button>`
+        ).join("");
+
+        const slides = Array.from(track.children);
+        const dotEls = Array.from(dots.children);
+        let current = 0;
+
+        function setActive(i) {
+          current = i;
+          dotEls.forEach((d, k) => d.classList.toggle("active", k === i));
+          counter.textContent = `${i + 1} / ${ARTWORKS.length}`;
+        }
+        function goTo(i) {
+          const n = ARTWORKS.length;
+          const idx = (i + n) % n;
+          track.scrollTo({ left: slides[idx].offsetLeft, behavior: "smooth" });
+          setActive(idx);
+        }
+
+        track.addEventListener("scroll", () => {
+          let best = 0, bestDist = Infinity;
+          slides.forEach((sl, k) => {
+            const d = Math.abs(sl.offsetLeft - track.scrollLeft);
+            if (d < bestDist) { bestDist = d; best = k; }
+          });
+          if (best !== current) setActive(best);
+        }, { passive: true });
+
+        prev.addEventListener("click", () => goTo(current - 1));
+        next.addEventListener("click", () => goTo(current + 1));
+        dots.addEventListener("click", (e) => {
+          const d = e.target.closest("[data-art-index]");
+          if (d) goTo(Number(d.getAttribute("data-art-index")));
+        });
+        track.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") { e.preventDefault(); goTo(current - 1); }
+          else if (e.key === "ArrowRight") { e.preventDefault(); goTo(current + 1); }
+        });
+        window.addEventListener("resize", () => {
+          track.style.scrollBehavior = "auto";
+          track.scrollLeft = slides[current].offsetLeft;
+          track.style.scrollBehavior = "";
+        });
+
+        setActive(0);
       }
 
       function renderStandaloneMedia() {
@@ -2878,15 +2855,6 @@
         btn.classList.add("active");
         currentFilter = btn.getAttribute("data-filter");
         renderProjects();
-      });
-
-      document.getElementById("artFilterBar").addEventListener("click", (e) => {
-        const btn = e.target.closest("button[data-art-filter]");
-        if (!btn) return;
-        document.querySelectorAll("#artFilterBar button").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentArtFilter = btn.getAttribute("data-art-filter");
-        renderArtworks();
       });
 
       const lightbox = document.getElementById("lightboxModal");
